@@ -319,13 +319,15 @@ const CONFIG={
   email:'123@gmail.com',
   website:'https://yangchiyuan.github.io/ycy/',
   linkedin:'https://www.linkedin.com/in/your-id',
-  github:'https://github.com/your-id'
+  github:'https://github.com/yangchiyuan'
 };
-/* ===== 其他課程作品：照格式新增或修改 ===== */
+/* ===== 其他課程作品：照格式新增或修改 =====
+   img：圖片路徑（先把圖片上傳到 img 資料夾），例如 'img/project1.jpg'；沒有圖就寫 ''
+   link：作品連結（選填），例如 'https://github.com/yangchiyuan/xxx'；沒有就寫 ''        */
 const WORKS=[
-  {title:'作品名稱（待補）',course:'課程名稱',desc:'一兩句說明這個作品做了什麼、用了什麼技術。'},
-  {title:'作品名稱（待補）',course:'課程名稱',desc:'例如：程式專題、資料分析報告、金融科技實作。'},
-  {title:'作品名稱（待補）',course:'課程名稱',desc:'可以放截圖、連結或簡短成果。'},
+  {title:'作品名稱（待補）',course:'課程名稱',desc:'一兩句說明這個作品做了什麼、用了什麼技術。',img:'',link:''},
+  {title:'作品名稱（待補）',course:'課程名稱',desc:'例如：程式專題、資料分析報告、金融科技實作。',img:'',link:''},
+  {title:'作品名稱（待補）',course:'課程名稱',desc:'可以放截圖、連結或簡短成果。',img:'',link:''},
 ];
 
 const $=i=>document.getElementById(i);
@@ -371,7 +373,7 @@ $('merchg').innerHTML=[
   ['stickers','筆電貼紙組','四張同尺寸圓形貼紙：Logo、死線戰士、( </> )、EASYGOING・PRECISE・BURST!'],
 ].map(tile).join('');
 
-$('worksg').innerHTML=WORKS.map(w=>`<div class="ph"><div class="box">作品圖片放這裡</div><b>${esc(w.title)}</b><span class="note">${esc(w.course)}</span><p>${esc(w.desc)}</p></div>`).join('');
+$('worksg').innerHTML=WORKS.map(w=>`<div class="ph">${w.img?`<img src="${esc(w.img)}" alt="${esc(w.title)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px">`:'<div class="box">作品圖片放這裡</div>'}<b>${esc(w.title)}</b><span class="note">${esc(w.course)}</span><p>${esc(w.desc)}</p>${w.link?`<a href="${esc(w.link)}">查看作品 →</a>`:''}</div>`).join('');
 
 const rows=[['電話',CONFIG.phone],['Email',CONFIG.email],['網站',CONFIG.website],['LinkedIn',CONFIG.linkedin],['GitHub',CONFIG.github]];
 $('dlist').innerHTML=rows.map(([k,v])=>`<div><small>${k}</small><span>${esc(v)}</span></div>`).join('');
