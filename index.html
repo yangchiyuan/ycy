@@ -42,7 +42,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="img/logo.webp" alt="楊淇淵 Logo">楊淇淵 <span class="en" style="color:var(--acc);letter-spacing:.12em;font-size:15px">YCY</span></a>
   <div class="links">
-    <a href="#about">關於</a><a href="#logo">Logo</a><a href="#vi">VI 系統</a><a href="#stationery">事務用品</a><a href="#merch">品牌商品</a><a href="#works">其他作品</a><a class="cardlink" href="#card">數位名片</a>
+    <a href="#about">關於</a><a href="#logo">Logo</a><a href="#vi">VI 系統</a><a href="#stationery">事務用品</a><a href="#merch">品牌商品</a><a href="#works">課程作品</a><a class="cardlink" href="#card">數位名片</a>
   </div>
 </div></nav>
 
@@ -251,15 +251,28 @@ footer{position:relative;overflow:hidden}
 
 <style>
 #works{background:var(--alt)}
-.ph{border:2px dashed light-dark(#B8C3DA,#3A4777);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.ph .box{aspect-ratio:4/3;border-radius:12px;background:light-dark(#EEF2F8,#0E1530);display:grid;place-items:center;color:var(--sub);font-size:14px;text-align:center;padding:10px}
-.ph b{color:var(--head)}
-.ph p{font-size:14px;color:var(--sub)}
+.wgroup{margin-top:40px}
+.wgroup h3{font-size:22px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.wgroup h3 small{font-size:14px;font-weight:500;color:var(--sub)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:16px}
+.wk{background:var(--card);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;border:0;text-align:start;font:inherit;color:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.wk:hover,.wk:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(30,42,90,.14);outline:none}
+.wk:focus-visible{outline:3px solid var(--acc)}
+.wk img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#ddd}
+.wk .tag{font-size:13px;font-weight:700;color:var(--acc)}
+.wk b{color:var(--head);font-size:18px;line-height:1.35}
+.wk p{font-size:14.5px;color:var(--sub);line-height:1.6}
+.wk .stat{display:flex;flex-wrap:wrap;gap:8px}
+.wk .stat span{background:var(--alt);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--head)}
+.wk .stat span b{font-size:16px;font-family:Nunito,sans-serif;margin-right:4px}
+.wk .more{font-size:14px;font-weight:700;color:var(--acc);margin-top:auto}
+.art{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:16px}
 </style>
 <section id="works"><div class="wrap">
-  <h2>其他課程作品</h2>
-  <p class="lead">這裡預留給其他課程與個人專題的作品，例如程式專題、資料分析或金融科技相關的實作。</p>
-  <div class="grid" id="worksg"></div>
+  <h2>課程作品</h2>
+  <p class="lead">除了個人品牌，這學期在程式、金融與視覺設計三個方向的作品。點一下就能在網頁上直接翻閱簡報，也可以下載 PDF。</p>
+  <div class="wgroup"><h3>專題研究 <small>程式 × 金融</small></h3><div class="feat" id="featg"></div></div>
+  <div class="wgroup"><h3>視覺語言課程作業 <small>從生活美學到文字設計</small></h3><div class="art" id="artg"></div></div>
 </div></section>
 
 <style>
@@ -271,7 +284,7 @@ footer a{color:#fff}
 @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
 </style>
 <footer><div class="wrap">
-  <div><h3>一起合作吧</h3><ul id="contact"></ul><button id="fburst">再爆發一次</button></div>
+  <div><h3>一起合作吧</h3><ul id="contact"></ul><p class="note" style="color:#9FB0D6;margin-top:6px">電話與社群連結為示意資料</p><button id="fburst">再爆發一次</button></div>
   <p style="font-size:13px">© 2026 楊淇淵 YCY　國立彰化師範大學 視覺語言設計課程作品<br>部分設計圖與網頁由 AI（Claude）協助製作，設計決定由本人完成。</p>
 </div></footer>
 
@@ -301,13 +314,31 @@ footer a{color:#fff}
 .dqr{background:#fff;border-radius:22px;margin:0 16px 30px;padding:18px;text-align:center}
 .dqr img{width:180px;margin:0 auto;image-rendering:pixelated}
 </style>
+<style>
+#viewer{position:fixed;inset:0;z-index:60;background:rgba(10,15,35,.94);display:none;flex-direction:column;color:#fff}
+#viewer.on{display:flex}
+.vbar{display:flex;align-items:center;gap:10px;padding:12px clamp(12px,3vw,24px)}
+.vbar h3{color:#fff;font-size:17px;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar a,.vbar button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:700 14px "Noto Sans TC",sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;flex:none}
+#vpages{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#vpages figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;padding:0 clamp(8px,6vw,80px)}
+#vpages img{max-width:100%;max-height:calc(100svh - 150px);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.4);background:#fff}
+.vnav{display:flex;justify-content:center;align-items:center;gap:16px;padding:12px}
+.vnav button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:20px;cursor:pointer}
+.vnav span{font-family:Nunito,sans-serif;font-weight:800;min-width:70px;text-align:center}
+</style>
+<div id="viewer" role="dialog" aria-modal="true" aria-labelledby="vt">
+  <div class="vbar"><h3 id="vt"></h3><a id="vdl" href="#" download>下載 PDF</a><button id="vclose">關閉</button></div>
+  <div id="vpages" tabindex="0"></div>
+  <div class="vnav"><button id="vprev" aria-label="上一頁">←</button><span id="vc"></span><button id="vnext" aria-label="下一頁">→</button></div>
+</div>
 <div id="cardview" role="dialog" aria-label="數位名片">
   <div class="dcard">
     <div class="dtop"><button class="dclose" id="dclose">看作品集 →</button><img src="img/logo_white.webp" alt="Logo"></div>
     <div class="dmain"><h1>楊淇淵</h1><p class="e en">YANG CHI-YUAN</p><p class="t">資訊管理｜金融科技程式開發</p><div class="acts" id="acts"></div></div>
     <div class="dlist" id="dlist"></div>
     <div class="dbtns"><button id="copy">複製聯絡資訊</button><a href="#top" id="toSite">作品集</a></div>
-    <div class="dqr"><img src="img/qr.png" alt="QR Code"><p class="note">掃描分享這張名片</p></div>
+    <div class="dqr"><img src="img/qr.png" alt="QR Code"><p class="note">掃描分享這張名片</p><p class="note" style="font-size:12px;margin-top:4px">電話與社群連結為示意資料</p></div>
   </div>
 </div>
 
@@ -321,13 +352,20 @@ const CONFIG={
   linkedin:'https://www.linkedin.com/in/your-id',
   github:'https://github.com/yangchiyuan'
 };
-/* ===== 其他課程作品：照格式新增或修改 =====
-   img：圖片路徑（先把圖片上傳到 img 資料夾），例如 'img/project1.jpg'；沒有圖就寫 ''
-   link：作品連結（選填），例如 'https://github.com/yangchiyuan/xxx'；沒有就寫 ''        */
-const WORKS=[
-  {title:'作品名稱（待補）',course:'課程名稱',desc:'一兩句說明這個作品做了什麼、用了什麼技術。',img:'',link:''},
-  {title:'作品名稱（待補）',course:'課程名稱',desc:'例如：程式專題、資料分析報告、金融科技實作。',img:'',link:''},
-  {title:'作品名稱（待補）',course:'課程名稱',desc:'可以放截圖、連結或簡短成果。',img:'',link:''},
+/* ===== 課程作品：每份簡報的頁面圖片放在 works/<id>/01.webp、02.webp…，PDF 放在 works/<id>.pdf =====
+   新增作品：把頁面圖片和 PDF 放進 works 資料夾，再照格式加一行。cover＝當封面的頁碼          */
+const DECKS=[
+  {id:'bike',group:'feat',tag:'程式｜深度學習研究',title:'應用深度學習模型進行共享單車資料集之預測',pages:39,cover:33,
+   desc:'用 UCI Bike Sharing 資料集（17,379 筆），以四階段實驗比較 4 種特徵處理、12 種 RNN 架構與 7 種 Attention 機制，找出最準的租借量預測組合。',
+   stats:[['0.947','R²'],['27.43','MAE（台）'],['XGBoost(4)＋LSTM-Stacked＋Self Attention','最佳組合']]},
+  {id:'asus',group:'feat',tag:'金融｜3MT 個股分析',title:'3MT：華碩（2357）值多少？',pages:3,cover:3,
+   desc:'整理華碩 2025 年的 ROE、EPS、殖利率，再用 CAPM 求要求報酬率、Gordon 模型估內在價值，討論 AI 伺服器的成長能否撐起股價。',
+   stats:[['17.81%','CAPM 要求報酬率'],['340 元','Gordon 內在價值'],['792 元','12/21 收盤價']]},
+  {id:'a1151',group:'art',tag:'1151A',title:'生活美學觀察練習',pages:12,cover:2,desc:'用十張生活照片找出對稱、律動、漸層、對比與調和。'},
+  {id:'b115',group:'art',tag:'115B',title:'點線面',pages:4,cover:2,desc:'正負空間剪紙《夜晚的森林》與纏繞畫《柳橙》。'},
+  {id:'c115',group:'art',tag:'115C',title:'色彩與生活',pages:8,cover:6,desc:'從臺中中央公園的清晨取色，再設計成「破曉起跑 DAWN RUN」晨跑系列商品。'},
+  {id:'d115',group:'art',tag:'115D',title:'文字設計：扇形車庫',pages:6,cover:2,desc:'「扇-形-車-庫」像一列火車，內文直排成枕木，駛向「轉」字轉車盤。'},
+  {id:'mid',group:'art',tag:'115Mid 期中',title:'個人蒐藏品之設計美學：Nintendo Switch',pages:14,cover:1,desc:'拆解第一台遊戲機的點線面、紅藍對比與模組化設計，以及它裝著的大學回憶。'},
 ];
 
 const $=i=>document.getElementById(i);
@@ -373,7 +411,19 @@ $('merchg').innerHTML=[
   ['stickers','筆電貼紙組','四張同尺寸圓形貼紙：Logo、死線戰士、( </> )、EASYGOING・PRECISE・BURST!'],
 ].map(tile).join('');
 
-$('worksg').innerHTML=WORKS.map(w=>`<div class="ph">${w.img?`<img src="${esc(w.img)}" alt="${esc(w.title)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px">`:'<div class="box">作品圖片放這裡</div>'}<b>${esc(w.title)}</b><span class="note">${esc(w.course)}</span><p>${esc(w.desc)}</p>${w.link?`<a href="${esc(w.link)}">查看作品 →</a>`:''}</div>`).join('');
+const pg=(d,n)=>`works/${d.id}/${String(n).padStart(2,'0')}.webp`;
+const card=d=>`<button class="wk" data-id="${d.id}"><img src="${pg(d,d.cover)}" alt="" loading="lazy"><span class="tag">${esc(d.tag)}</span><b>${esc(d.title)}</b><p>${esc(d.desc)}</p>${d.stats?`<div class="stat">${d.stats.map(([v,l])=>`<span><b>${esc(v)}</b>${esc(l)}</span>`).join('')}</div>`:''}<span class="more">翻閱簡報（${d.pages} 頁）→</span></button>`;
+$('featg').innerHTML=DECKS.filter(d=>d.group==='feat').map(card).join('');
+$('artg').innerHTML=DECKS.filter(d=>d.group==='art').map(card).join('')+`<a class="wk" href="#logo" style="text-decoration:none;background:var(--navy);color:#fff"><img src="img/scene_h.webp" alt=""><span class="tag" style="color:var(--light)">115E～期末</span><b style="color:#fff">個人品牌識別設計</b><p style="color:#C9D6F0">心智圖、Logo、VI、事務用品、數位名片與品牌商品，就是這個網站。</p><span class="more" style="color:var(--light)">回到 Logo 演進 →</span></a>`;
+document.querySelectorAll('.wk[data-id]').forEach(b=>b.onclick=()=>openDeck(DECKS.find(d=>d.id===b.dataset.id)));
+function openDeck(d){const v=$('viewer');$('vt').textContent=d.title;$('vdl').href=`works/${d.id}.pdf`;
+  $('vpages').innerHTML=Array.from({length:d.pages},(_,i)=>`<figure><img src="${pg(d,i+1)}" alt="${esc(d.title)} 第 ${i+1} 頁" loading="lazy"></figure>`).join('');
+  v.classList.add('on');$('vpages').scrollLeft=0;vcount();document.body.style.overflow='hidden';$('vclose').focus()}
+function vcount(){const p=$('vpages'),n=p.children.length,i=Math.round(p.scrollLeft/p.clientWidth)+1;$('vc').textContent=`${Math.min(i,n)} / ${n}`}
+const vgo=k=>$('vpages').scrollBy({left:k*$('vpages').clientWidth,behavior:'smooth'});
+$('vprev').onclick=()=>vgo(-1);$('vnext').onclick=()=>vgo(1);$('vpages').addEventListener('scroll',vcount,{passive:true});
+const vclose=()=>{$('viewer').classList.remove('on');document.body.style.overflow=''};$('vclose').onclick=vclose;
+addEventListener('keydown',e=>{if(!$('viewer').classList.contains('on'))return;if(e.key==='Escape')vclose();if(e.key==='ArrowRight')vgo(1);if(e.key==='ArrowLeft')vgo(-1)});
 
 const rows=[['電話',CONFIG.phone],['Email',CONFIG.email],['網站',CONFIG.website],['LinkedIn',CONFIG.linkedin],['GitHub',CONFIG.github]];
 $('dlist').innerHTML=rows.map(([k,v])=>`<div><small>${k}</small><span>${esc(v)}</span></div>`).join('');
@@ -390,7 +440,7 @@ addEventListener('hashchange',route);route();
 {
 /* ===== 首頁水面：點擊漣漪＋三種模式＋泡泡導覽 ===== */
 const $=i=>document.getElementById(i);
-const SECTIONS=[['about','品牌定位','logo.webp'],['logo','Logo 演進','sk7.webp'],['vi','VI 系統','lockup_v.webp'],['stationery','事務用品','card_front.webp'],['digital','數位名片','qr.png'],['merch','品牌商品','mug.webp'],['works','其他作品','auxA.webp']];
+const SECTIONS=[['about','品牌定位','logo.webp'],['logo','Logo 演進','sk7.webp'],['vi','VI 系統','lockup_v.webp'],['stationery','事務用品','card_front.webp'],['digital','數位名片','qr.png'],['merch','品牌商品','mug.webp'],['works','課程作品','auxA.webp']];
 const HINT={calm:'<b>隨和</b>：點水面起漣漪；點泡泡進入該區',strict:'<b>嚴謹</b>：泡泡對齊成一列，水面變得克制',burst:'<b>爆發</b>：按住水面蓄力，放開讓箭頭爆發'};
 const hero=$('top'),cv=$('water'),ctx=cv.getContext('2d'),S=3;
 let W,H,GW,GH,a,b,base,img,off,octx,mode='calm',damp=.986,running=true;
